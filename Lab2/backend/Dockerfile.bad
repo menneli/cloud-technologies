@@ -1,0 +1,21 @@
+# ===== ПЛОХОЙ Dockerfile  =====
+# BP1: плавающий тег latest -> нерепродуцируемая сборка + огромный полный образ (~1 ГБ)
+FROM python:latest
+
+# BP2: COPY . . ДО установки зависимостей -> любая правка кода инвалидирует кеш,
+# и pip install выполняется заново при каждой пересборке
+WORKDIR /app
+COPY . .
+
+# BP3: лишние пакеты, apt-кеш не чистится, без --no-cache-dir у pip,
+# отдельные RUN -> лишние слои
+RUN apt-get update
+RUN apt-get install -y build-essential curl vim
+RUN pip install fastapi uvicorn "psycopg[binary]"
+
+# BP4: пароль к БД зашит в образ
+ENV DATABASE_URL=postgresql://postgres:123@db:5432/lunch
+
+# BP5: запуск от root, нет HEALTHCHECK, нет .dockerignore, нет multi-stage
+EXPOSE 8000
+CMD uvicorn main:app --host 0.0.0.0 --port 8000

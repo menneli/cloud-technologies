@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: lunch
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # именованный том
+    networks: [back-net]                     # ТОЛЬКО backend-сеть
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lunch"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: lunch-backend:good
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/lunch
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [front-net, back-net]          # мост между фронтом и БД
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: lunch-frontend:good
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [front-net]                    # БД из этой сети не видна
+    restart: unless-stopped
+
+networks:
+  front-net:
+  back-net:
+    internal: true    # опционально: нет выхода в интернет
+
+volumes:
+  pgdata:
