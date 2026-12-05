@@ -17,7 +17,7 @@
 ### DevOps лабы:
 
 [Отчет 1 лаба](https://github.com/menneli/cloud-technologies/blob/main/lab1/%D0%BE%D1%82%D1%87%D0%B5%D1%82%20lab1.md)
-
+[Отчет 2 лаба](https://github.com/menneli/cloud-technologies/blob/main/Lab2/Лаба_2.md)
 ---
 
 <img width="736" height="446" alt="Без названия (11)" src="https://github.com/user-attachments/assets/63a9c942-d4f6-4747-ad27-71cb960e75bb" />
