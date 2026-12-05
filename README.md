@@ -18,7 +18,7 @@
 
 [Отчет 1 лаба](https://github.com/menneli/cloud-technologies/blob/main/lab1/%D0%BE%D1%82%D1%87%D0%B5%D1%82%20lab1.md)
 
-[Отчет 2 лаба](https://github.com/menneli/cloud-technologies/blob/main/Lab2/Лаба_2.md)
+[Отчет 2 лаба](https://github.com/menneli/cloud-technologies/blob/main/Lab2/lab2.md)
 
 ---
 
