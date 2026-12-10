@@ -8,13 +8,15 @@
 
 Вот так выглядит наш друг:
 
-![alt text](Сеньор.png)
+<img width="190" height="259" alt="Сеньор" src="https://github.com/user-attachments/assets/018f20e1-870b-482a-aafd-e046b131c527" />
+
 
 ## Самовосстановление ##
 
 Сеньор Кабаньезе мастерски перемещается на своем серфе по океану баланьезе, он открывает наше приложение, и у него все прекрасно работает (и бд, и бэк и фронт):
 
-![alt text](<Screenshot 2026-12-10 at 10.40.52 AM.png>)
+<img width="993" height="105" alt="1" src="https://github.com/user-attachments/assets/8e0d1f09-3dd7-488c-82cc-c0882dc891fa" />
+
 
 Все здоровы (healthy)!
 
@@ -25,26 +27,31 @@
 
 Как мы видим на картинке сервис еще 200, в данном случае это хорошо:
 
-![alt text](<Screenshot 2026-12-10 at 10.29.56 AM.png>)
+<img width="1012" height="119" alt="2" src="https://github.com/user-attachments/assets/b5a12740-ee08-4bb6-b3e7-c2556355f7ed" />
+
 
 **НО!**
 
 Представим, что сеньор Кабаньезе зашел в Дринкит, и у него сразу что-то сломалось (Без хейта к Дринкиту, но не надо путать заказы). 
 Смоделируем перелом
 
-![alt text](<Screenshot 2026-12-10 at 10.32.22 AM.png>)
+<img width="600" height="158" alt="3" src="https://github.com/user-attachments/assets/1c3aaa33-6470-4914-8c4e-e4a60c5a9ccb" />
+
 
 Наш старый yml файл расплакался бы и разорвал связь с базой данных. У нас была бы вечная ошибка 500. Но я сделал маленькие изменения:
 
-![alt text](4.png)
+<img width="938" height="502" alt="4" src="https://github.com/user-attachments/assets/dbd50b6d-e343-4f1b-b368-a5700bced4a7" />
+
 
 И как мы видим все поднялось само! Докер спас сеньора!
 
-![alt text](5.png)
+<img width="232" height="105" alt="5" src="https://github.com/user-attachments/assets/6112a46f-fc9e-4dab-a86c-b1cfd8ac7d39" />
+
 
 Сеньор Кабаньезе не доверяет циферкам, сделаем еще одну проверку:
 
-![alt text](<Был рестарт.png>)
+<img width="1004" height="161" alt="Был рестарт" src="https://github.com/user-attachments/assets/64b1dc00-f93d-4ec9-91c1-ee524ef20803" />
+
 
 Видно, что был restart, сайт воскер.
 
