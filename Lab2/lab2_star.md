@@ -83,7 +83,6 @@
 | <img width="245" height="112" alt="бэк нмл" src="https://github.com/user-attachments/assets/defe1f05-be50-461c-8edd-962aa405c9ff" />
 | <img width="248" height="126" alt="фронт ум л" src="https://github.com/user-attachments/assets/5f79035d-f9a5-4018-957b-5c40d240d394" />
 | <img width="327" height="112" alt="дб умл" src="https://github.com/user-attachments/assets/ee604bea-6121-45fb-a64c-a807c2b6e482" />|
-| Бэк| Фронт | БД |
 
 Еще нужно написать файлик env
 
