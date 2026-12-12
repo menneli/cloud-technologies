@@ -63,11 +63,13 @@
 
 В Питере стало холодно, поэтому Сеньор Кабаньезе надел свое новое пальто.
 
-![alt text](сеньр_2.png)
+<img width="300" height="344" alt="сеньр_2" src="https://github.com/user-attachments/assets/b343beee-271c-4d76-8921-a638cca3995a" />
+
 
 Папа сеньора был очень умный свин в очках. Вот его портрет.  
 
-![alt text](<папа свин.png>)
+<img width="236" height="168" alt="папа свин" src="https://github.com/user-attachments/assets/7f8bb4b5-9129-43b9-a030-bae9bc61c03b" />
+
 
 В свое время он интересовался Devops, и его интерес передался сыну, поэтому Сеньор решил, что пока он будет идти за болоньзе, он сможет поразмышлять про то как работает наш сайт.
 На секунду Сеньор Кабаньезе представил себе, что же будет, если что-то случится с бекендом нашего приложения? Например, утечка памяти, тогда он может съесть всю память машины (так же как Сеньор Кабаньезе съест все баланьезе в ресторане, как только до него доберется). Что же делать? Поставить лимиты. Надо разобраться как они работают. 
@@ -78,16 +80,21 @@
 
 | | | |
 |:---:|:---:|:---:|
-| ![alt text](<бэк нмл.png>) | ![alt text](<фронт ум л.png>)| ![alt text](<дб умл.png>)|
+| <img width="245" height="112" alt="бэк нмл" src="https://github.com/user-attachments/assets/defe1f05-be50-461c-8edd-962aa405c9ff" />
+| <img width="248" height="126" alt="фронт ум л" src="https://github.com/user-attachments/assets/5f79035d-f9a5-4018-957b-5c40d240d394" />
+| <img width="327" height="112" alt="дб умл" src="https://github.com/user-attachments/assets/ee604bea-6121-45fb-a64c-a807c2b6e482" />
+|
 | Бэк| Фронт | БД |
 
 Еще нужно написать файлик env
 
-![alt text](часть_07env.png)
+<img width="374" height="107" alt="часть_07env" src="https://github.com/user-attachments/assets/a95a03ba-2f23-4a96-8be4-2ac648b89b3e" />
+
 
 Как я уже говорил Сеньор очень недоверчивый, поэтому все надо подвтерждать цифрами. Проверим применились ли лимиты. 
 
-![alt text](<первая проверка лититов_0.png>)
+<img width="908" height="57" alt="первая проверка лититов_0" src="https://github.com/user-attachments/assets/41481353-4680-4f94-b601-2a1d58122feb" />
+
 
 Все хорошо. Время проводит эксперименты
 
@@ -95,7 +102,8 @@
 
 `docker stats --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}"`
 
-![alt text](<Мониторинг щапущен_1.png>)
+<img width="390" height="82" alt="Мониторинг щапущен_1" src="https://github.com/user-attachments/assets/6443cc71-9c3b-495e-acd7-db0ab45bcc02" />
+
 
 Пока нагрузки нет, поэтому значения не высокие. 
 
@@ -105,24 +113,29 @@
 
 Запустим функцию помощник, которая будет нам сообщать когда после очередного перезапуска мы будем готовы проводить эксперименты. Мы будем ждать, когда бек станет здоровым, потом перезапускаем фронт. 
 
-![alt text](<функция ready.png>)
+<img width="509" height="282" alt="функция ready" src="https://github.com/user-attachments/assets/566a47c6-b7d7-46f7-8c27-2ae6a7f91684" />
+
 
 Посмотрим на первый вывод. 
 
-![alt text](вывод.png)
+<img width="480" height="100" alt="вывод" src="https://github.com/user-attachments/assets/297f8103-af2f-4cee-8e2c-d6060b8c20b7" />
+
 
 Итак теперь мы готовы измерить базовую нагрузку:
 
-![alt text](<нет нагрузк .png>)
+<img width="502" height="96" alt="нет нагрузк " src="https://github.com/user-attachments/assets/578890cf-f935-40bc-b686-d9125c3ad9bd" />
+
 
 Запомним цифирки у бекенда, MEM=74.55MiB. 
 
 Дадим небольшую нагрузочку, Сеньор Кабаньезе так в спортзале жмет, чтобы стать вот таким:
 
-![alt text](<накаенный хряк.png>)
+<img width="326" height="291" alt="накаенный хряк" src="https://github.com/user-attachments/assets/898b7588-1236-49e3-bd6d-22e8a57ab564" />
+
 
 так вот
-![alt text](<дали нагрузку.png>)
+<img width="502" height="109" alt="дали нагрузку" src="https://github.com/user-attachments/assets/9e297ac8-78f7-40e0-adda-20d2f1247f88" />
+
 
 50 параллельных клиентов на 30 секунд. 
 
@@ -130,7 +143,8 @@
 
 `grep backend stats.log`
 
-![alt text](пиги.png)
+<img width="386" height="239" alt="пиги" src="https://github.com/user-attachments/assets/43347120-4393-40c4-8eea-1dc754add509" />
+
 
 Самое большое значение получилось вот такое: `lab2-backend-1 CPU=205.46% MEM=93.41MiB / 512MiB`
 
@@ -139,7 +153,8 @@
 
 ОФФТОП, когда первый раз услышал это слово, лицо на секунду стало таким:
 
-![alt text](trookk.png)
+<img width="286" height="228" alt="trookk" src="https://github.com/user-attachments/assets/fb3d6eaf-fa52-4ad1-aa2d-62e09c27667d" />
+
 
 Но не будет отвлекаться, сделаем лимиты более тесными, так как бэк просто так не поднимался, подняли на нормальных значениях, а обрезание лимитов сделали уже в процессе
 
@@ -148,17 +163,20 @@
 `docker update --cpus 0.10 lab2-backend-1
 docker inspect -f 'cpu={{.HostConfig.NanoCpus}}' lab2-backend-1`
 
-![alt text](обрезка.png)
+<img width="463" height="77" alt="обрезка" src="https://github.com/user-attachments/assets/162db454-867f-4310-ad2f-76482385af1b" />
+
 
 Далее ловим 
 
 Такие значения были до нагрузки 
 
-![alt text](<до нагрщ трот.png>)
+<img width="674" height="154" alt="до нагрщ трот" src="https://github.com/user-attachments/assets/60adc420-26f7-475a-876b-b734b9c62d2e" />
+
 
 n_throttled = 0, когда же мы поддали, получилось так:
 
-![alt text](<после тролл.png>)
+<img width="539" height="174" alt="после тролл" src="https://github.com/user-attachments/assets/ae21d2fa-89e0-4959-bc04-216a0485613a" />
+
 
 Здесь уже 126. ТО есть ядро пренудительно останавливало бек 126 раз из-за исчерпания квоты.
 
@@ -166,13 +184,16 @@ n_throttled = 0, когда же мы поддали, получилось та�
 
 Сначала Сеньор Кабаньезе выбрал лимит как серединку между 74 и 93 (значения, которые записаны выше), но на них ничего интересного не случилось, поэтому Сеньор взял свое любимое число 67-7=60. 
 
-![alt text](67-7.png)
+<img width="379" height="134" alt="67-7" src="https://github.com/user-attachments/assets/2f767601-cc96-41bd-b8e3-2107b45c62df" />
+
 
 Такс тут в выводе после нагрузки мы уже видим, что вылазили ошибки, ядро убило бэк, так как он не вписался в лимиты.
 
-![alt text](<смерь ядря.png>)
+<img width="779" height="157" alt="смерь ядря" src="https://github.com/user-attachments/assets/b0313450-d7e1-4d32-9f27-b8834a970296" />
 
-![alt text](смерья.png)
+
+
+
 
 Вот так вот
 
@@ -181,14 +202,17 @@ n_throttled = 0, когда же мы поддали, получилось та�
 
 Лимитики такие: 
 
-![alt text](лимтики.png)
+<img width="340" height="152" alt="лимтики" src="https://github.com/user-attachments/assets/e83c7b21-5db1-4094-9e49-f5278e7f3540" />
+
 
 Снова запускаем движуху и видим: 
-![alt text](двести.png)
+<img width="772" height="625" alt="двести" src="https://github.com/user-attachments/assets/aaafa94d-9e9f-494b-a2a1-631b5d26d476" />
+
 
 сервис 200, перезапусков не было:
 
-![alt text](<рестарт не т.png>)
+<img width="780" height="104" alt="рестарт не т" src="https://github.com/user-attachments/assets/d1c99c22-8f84-4cf5-8ce5-321327727481" />
+
 
 Все замательно!
 
