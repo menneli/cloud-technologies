@@ -13,6 +13,12 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    memswap_limit: ${DB_MEM:-512M}
+    deploy:
+      resources:
+        limits:
+          cpus: "${DB_CPUS:-2.0}"
+          memory: ${DB_MEM:-512M}
     restart: unless-stopped
 
   backend:
@@ -30,6 +36,12 @@ services:
       timeout: 3s
       retries: 5
       start_period: 10s
+    memswap_limit: ${BACKEND_MEM:-512M}
+    deploy:
+      resources:
+        limits:
+          cpus: "${BACKEND_CPUS:-2.0}"
+          memory: ${BACKEND_MEM:-512M}
     restart: unless-stopped
 
   frontend:
@@ -46,6 +58,12 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
+    memswap_limit: ${FRONT_MEM:-512M}
+    deploy:
+      resources:
+        limits:
+          cpus: "${FRONT_CPUS:-2.0}"
+          memory: ${FRONT_MEM:-128M}
     restart: unless-stopped
 
 networks:
