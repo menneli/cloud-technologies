@@ -6,8 +6,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: lunch
     volumes:
-      - pgdata:/var/lib/postgresql/data      # именованный том
-    networks: [back-net]                     # ТОЛЬКО backend-сеть
+      - pgdata:/var/lib/postgresql/data
+    networks: [back-net]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d lunch"]
       interval: 5s
@@ -23,7 +23,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    networks: [front-net, back-net]          # мост между фронтом и БД
+    networks: [front-net, back-net]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/stations', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
     restart: unless-stopped
 
   frontend:
@@ -34,13 +40,18 @@ services:
     depends_on:
       backend:
         condition: service_healthy
-    networks: [front-net]                    # БД из этой сети не видна
+    networks: [front-net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
     restart: unless-stopped
 
 networks:
   front-net:
   back-net:
-    internal: true    # опционально: нет выхода в интернет
+    internal: true
 
 volumes:
   pgdata:
