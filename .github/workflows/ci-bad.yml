@@ -1,0 +1,18 @@
+name: really bad CI pipeline
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bad-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build backend without tests
+        run: docker build -f Lab2/backend/Dockerfile.bad -t lunch-backend:bad Lab2/backend
+
+      - name: Pretend everything is nice
+        run: echo "Build finished. No tests, no checks, chill"
