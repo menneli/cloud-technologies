@@ -1,18 +1,28 @@
-name: really bad CI pipeline
+name: Bad CI Pipeline
 
-on:
+"on":
   workflow_dispatch:
 
 jobs:
   bad-build:
-    runs-on: ubuntu-latest
+    name: Build and scan bad image
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build backend without tests
-        run: docker build -f Lab2/backend/Dockerfile.bad -t lunch-backend:bad Lab2/backend
+      - name: Build bad Docker image
+        run: |
+          docker build \
+            -f Lab2/backend/Dockerfile.bad \
+            -t lunch-backend:bad \
+            Lab2/backend
 
-      - name: Pretend everything is nice
-        run: echo "Build finished. No tests, no checks, chill"
+      - name: Trivy security gate
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: lunch-backend:bad
+          format: table
+          severity: CRITICAL
+          exit-code: '1'
