@@ -68,6 +68,20 @@
 
 Поменяли на python:3.12-slim-bookworm, осталоьс две критических уязвимости. Но пайплан все еще падал, поэтому решили перейти с Debian Bookworm на Debian Trixie python:3.12-slim-trixie
 
+И вот до/после в виде таблицы:
+
+<img width="332" height="222" alt="image" src="https://github.com/user-attachments/assets/4a291da7-1370-4ec2-a7ca-4a5e536ca404" />
+
+
+| Уровень уязвимостей | Плохой образ | Хороший образ |
+|---|---:|---:|
+| CRITICAL | 4 | 0 |
+| HIGH | 359 | 54 |
+| MEDIUM | 1105 | 85 |
+| LOW | 1410 | 71 |
+| **Всего** | **2878** | **210** |
+
+
 <img width="795" height="630" alt="Pasted Graphic 5" src="https://github.com/user-attachments/assets/46ebcc75-1c52-4f30-a312-ac6d11ff53b2" />
 
 
