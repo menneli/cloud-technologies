@@ -34,7 +34,7 @@ jobs:
         run: python -m pytest Lab3/tests/test_backend.py -v
 
   build:
-    name: Build and scan Docker image
+    name: Build, Scan and Push
     runs-on: ubuntu-24.04
     needs: test
 
@@ -60,27 +60,69 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: lunch-backend:good
+          scanners: vuln
           format: table
           severity: CRITICAL
           exit-code: '1'
           ignore-unfixed: false
 
-      - name: Log in to GitHub Container Registry
+      - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Tag Docker image
+      - name: Tag and push Docker image
         run: |
-          docker tag lunch-backend:good \
-            ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend:latest
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend"
+          docker tag lunch-backend:good "$IMAGE:latest"
+          docker tag lunch-backend:good "$IMAGE:${GITHUB_SHA}"
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:${GITHUB_SHA}"
 
-          docker tag lunch-backend:good \
-            ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend:${GITHUB_SHA}
+  deploy:
+    name: Deploy and Healthcheck
+    runs-on: ubuntu-24.04
+    needs: build
 
-      - name: Push Docker image
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull published backend image
         run: |
-          docker push ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend:latest
-          docker push ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend:${GITHUB_SHA}
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend"
+          docker pull "$IMAGE:${GITHUB_SHA}"
+          docker tag "$IMAGE:${GITHUB_SHA}" lunch-backend:good
+
+      - name: Build frontend image
+        run: |
+          docker build \
+            -t lunch-frontend:good \
+            Lab2/frontend
+
+      - name: Deploy with Docker Compose
+        run: |
+          docker compose -f Lab2/docker-compose.yml up -d --no-build
+
+      - name: Healthcheck
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8080/api/stations; then
+              echo ""
+              echo "Lunches are running!"
+              exit 0
+            fi
+            sleep 3
+          done
+
+          docker compose -f Lab2/docker-compose.yml logs
+          exit 1
