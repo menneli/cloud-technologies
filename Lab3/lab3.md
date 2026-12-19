@@ -82,7 +82,9 @@
 
 Наш любимый хороший CI: 😇
 
+
 <img width="579" height="173" alt="Good CICD Pipeline #7 Commit 9881446 pushed by sofiavbaranova" src="https://github.com/user-attachments/assets/ccd68177-c51f-49c1-9b41-e9de2258cd76" />
+
 
 <img width="1143" height="494" alt="Pasted Graphic 2" src="https://github.com/user-attachments/assets/0db2878a-0969-47e7-8c41-385f4baa53b4" />
 
@@ -102,19 +104,22 @@
 <img width="1137" height="275" alt="image" src="https://github.com/user-attachments/assets/c138a8c0-38f8-442c-85fd-0b531785a181" />
 
 
-
 <img width="1119" height="362" alt="image" src="https://github.com/user-attachments/assets/be761fa7-b964-4f78-8e4c-cc15de88fd03" />
+
 
 <img width="838" height="739" alt="image" src="https://github.com/user-attachments/assets/c4735107-1171-430f-8f76-9608a88d1d9e" />
 
 И наш хороший пайплайн в итоге выгляит так:
+
 <img width="444" height="515" alt="image" src="https://github.com/user-attachments/assets/67160e68-87e3-48aa-a4fc-7de01c30dc5f" />
 
+
 <img width="372" height="747" alt="image" src="https://github.com/user-attachments/assets/119324e4-1e24-48df-ad9e-fe4af18443a4" />
+
 
 <img width="365" height="392" alt="image" src="https://github.com/user-attachments/assets/947a99c4-f926-49d8-bc6c-c84f11623b3c" />
 
 
 ### История успеха Васянский Девелопмент
 
-Прочитали историю про Васю, нам понравилось, вдохновились, все бежим зрабатывать миллионы и пить джус, главное найти свою сферу
+Прочитали историю про Васю, нам понравилось, вдохновились, все бежим зрабатывать миллионы и пить джус, главное найти свою сферу и хорошо в ней разбираться
