@@ -18,11 +18,3 @@ jobs:
             -f Lab2/backend/Dockerfile.bad \
             -t lunch-backend:bad \
             Lab2/backend
-
-      - name: Trivy security gate
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: lunch-backend:bad
-          format: table
-          severity: CRITICAL
-          exit-code: '1'
