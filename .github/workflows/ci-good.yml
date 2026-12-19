@@ -56,18 +56,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-
-      - name: Trivy full vulnerability report
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: lunch-backend:good
-          scanners: vuln
-          format: table
-          severity: CRITICAL,HIGH,MEDIUM,LOW
-          exit-code: '0'
-          ignore-unfixed: false
-
-      - name: Security Gate - fail on CRITICAL
+      - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: lunch-backend:good
