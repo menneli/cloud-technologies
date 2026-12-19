@@ -105,9 +105,12 @@
 
 <img width="1137" height="275" alt="image" src="https://github.com/user-attachments/assets/c138a8c0-38f8-442c-85fd-0b531785a181" />
 
+Смотрим Healthcheck там отправляется curl-запрос к API и видим что все ок вот список станций метро в формате JSON. Lunches are running! ура значит  сервис запустился и готов работать
+
 
 <img width="1119" height="362" alt="image" src="https://github.com/user-attachments/assets/be761fa7-b964-4f78-8e4c-cc15de88fd03" />
 
+В логах видим успешную загрузку докер образа в реестр. теперь у нас есть готовый образ приложения
 
 <img width="838" height="739" alt="image" src="https://github.com/user-attachments/assets/c4735107-1171-430f-8f76-9608a88d1d9e" />
 
@@ -125,3 +128,6 @@
 ### История успеха Васянский Девелопмент
 
 Прочитали историю про Васю, нам понравилось, вдохновились, все бежим зрабатывать миллионы и пить джус, главное найти свою сферу и хорошо в ней разбираться
+
+<img width="1994" height="1984" alt="85A9713B-0B8B-430A-9729-5E5F2BB19106" src="https://github.com/user-attachments/assets/a1b37303-e3b3-4074-96c0-5062c03b6a5f" />
+
