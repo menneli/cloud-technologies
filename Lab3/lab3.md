@@ -74,12 +74,9 @@
 
 И вот до/после в виде таблицы:
 
-<img width="332" height="222" alt="image" src="https://github.com/user-attachments/assets/4a291da7-1370-4ec2-a7ca-4a5e536ca404" />
-
-
 | Уровень уязвимостей | Плохой образ | Хороший образ |
 |---|---:|---:|
-| CRITICAL | 4 | 0 |
+| CRITICAL | 9 | 0 |
 | HIGH | 359 | 54 |
 | MEDIUM | 1105 | 85 |
 | LOW | 1410 | 71 |
