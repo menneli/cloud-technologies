@@ -11,7 +11,7 @@ from main import LunchIn, STATIONS, stations
 
 def test_stations_exist():
     assert len(STATIONS) > 0
-    assert STATIONS["Площадь Восстания"] == 1
+    assert STATIONS["Площадь Восстания"] == 999
 
 
 def test_stations_api():
