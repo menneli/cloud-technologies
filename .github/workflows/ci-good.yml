@@ -7,6 +7,7 @@ name: Good CI/CD Pipeline
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   test:
@@ -63,3 +64,23 @@ jobs:
           severity: CRITICAL
           exit-code: '1'
           ignore-unfixed: false
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag Docker image
+        run: |
+          docker tag lunch-backend:good \
+            ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend:latest
+
+          docker tag lunch-backend:good \
+            ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend:${GITHUB_SHA}
+
+      - name: Push Docker image
+        run: |
+          docker push ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend:latest
+          docker push ghcr.io/${GITHUB_REPOSITORY,,}/lunch-backend:${GITHUB_SHA}
