@@ -1,3 +1,8 @@
 # Default ignored files
 /shelf/
 /workspace.xml
+
+Lab3/.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
