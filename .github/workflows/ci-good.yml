@@ -126,3 +126,15 @@ jobs:
 
           docker compose -f Lab2/docker-compose.yml logs
           exit 1
+
+      - name: Get vulnerability statistics
+        run: |
+           trivy image --format json --output trivy-fat.json lunch-backend:good
+           jq -r '
+          
+           [.Results[]?.Vulnerabilities[]?.Severity] as $s |
+          "CRITICAL: \([$s[] | select(. == "CRITICAL")] | length)",
+          "HIGH: \([$s[] | select(. == "HIGH")] | length)",
+          "MEDIUM: \([$s[] | select(. == "MEDIUM")] | length)",
+          "LOW: \([$s[] | select(. == "LOW")] | length)"
+          ' trivy-fat.json
