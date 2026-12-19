@@ -10,7 +10,11 @@
 
 Дальше сделали в корне проекта папку workflows и в ней файл ci-bad.yml нам предстояло сделать плохейший пайплайн поганец, который может радостно завершиться зелёной галочкой, хотя мы даже не проверили, правильно ли работает приложение
 
-Поганец и листинг ✅
+<img width="406" height="427" alt="image" src="https://github.com/user-attachments/assets/4040258b-bcbd-4171-8d83-536b51951086" />
+
+
+<img width="800" height="785" alt="image" src="https://github.com/user-attachments/assets/8f90842d-e1e5-4a44-b008-1eb7188de16f" />
+
 
 Запушили плохой пайплайн и тепрь переходим к юнит тестам
 
@@ -18,7 +22,7 @@
 
 Написали пять тесто в файле tests/test_backend.py
 
-скрин сами тесты ✅
+<img width="462" height="610" alt="image" src="https://github.com/user-attachments/assets/ca9bb760-899c-4968-bfd4-6b2770defe45" />
 
 Наши тесты проверяют: 
 
@@ -35,7 +39,8 @@
 
 Запустили тесты, все отлично все пасс
 
-скрин тест ✅
+<img width="813" height="139" alt="image" src="https://github.com/user-attachments/assets/7525274d-6857-469d-9182-833a4373b395" />
+
 
 ### Хороший CI/CD pipeline
 
@@ -48,19 +53,23 @@
 Пока в хорошем пайплайне добавили только тестирование и сборку
 Решили запушить на гитхаб, первая попытка почему то не удалась но это то ли изза отступов то ли из за кавычек, добавили их и заработало ура
 
-скрин галочки ✅
+<img width="1164" height="323" alt="Pasted Graphic" src="https://github.com/user-attachments/assets/bd302f02-6b1a-4188-a329-d301f8c12df4" />
+
 
 теперь добавляем умняшу Триви который будет проверять Docker образы на наличие известных уязвимостей и блокировать образы с критическими проблемами безопасности
 
-скрин добавили триви в код ✅
+<img width="272" height="121" alt="image" src="https://github.com/user-attachments/assets/c56c6be5-59a5-4fb2-8735-096807d648fe" />
+
 
 Запушили и Триви углядела в нашем докер образе на базе python:3.12.8-slim-bookworm 9 критических ошибок и забанила его, потому что она даже одну не должна пропускать. Так что пришлось менять 
 
-скрин бана от триви ✅
+<img width="1434" height="485" alt="Pasted Graphic 4" src="https://github.com/user-attachments/assets/7797d985-d578-49b1-9b12-153974eb3175" />
+
 
 Поменяли на python:3.12-slim-bookworm, осталоьс две критических уязвимости. Но пайплан все еще падал, поэтому решили перейти с Debian Bookworm на Debian Trixie python:3.12-slim-trixie
 
-скрин с галочкой триви✅
+<img width="795" height="630" alt="Pasted Graphic 5" src="https://github.com/user-attachments/assets/46ebcc75-1c52-4f30-a312-ac6d11ff53b2" />
+
 
 Тут умняша триви в итоге все нам одобрил, сказал что все хорошо, не нашел критических моментов, пайплайн стал зеленым
 
@@ -68,15 +77,21 @@
 
 Теперь еще раз наглядно смотрим как наши пайплайн регаируют на ошибочные значения. Мы поменяли в первом тесте где смотрим совпаление названия стнации метро и ветки, мы поменяли красную ветку с ожидаемым значением 1 у Площади Восстания на рандом неправильное значение 999, специально чтобы тест лег и была красная галочка
 
+<img width="392" height="78" alt="assert STATIONS  Площадь Восстания  == 999" src="https://github.com/user-attachments/assets/bde6421f-c76e-4e19-9bf1-f42736a7bba6" />
+
+
 Наш любимый хороший CI: 😇
 
-два скрина красных галок теста✅
+<img width="579" height="173" alt="Good CICD Pipeline #7 Commit 9881446 pushed by sofiavbaranova" src="https://github.com/user-attachments/assets/ccd68177-c51f-49c1-9b41-e9de2258cd76" />
+
+<img width="1143" height="494" alt="Pasted Graphic 2" src="https://github.com/user-attachments/assets/0db2878a-0969-47e7-8c41-385f4baa53b4" />
+
 
 Тут все упало, вот скрины. Наш любимый хороший CI не пропускает код с падающими тестами к следующим этапам, не дает собирать Docker-образ, гордимся 🥹
 
 Наш плохой CI: 😈
 
-
+<img width="841" height="298" alt="image" src="https://github.com/user-attachments/assets/14870cc1-223f-4c81-8a1a-9116d66a4459" />
 
 А теперь смотрим как же сработал наш плохой CI. Конечно же он пропустил все даже с ошибками и вообще не сомневался, глаз да глаз
 
@@ -84,9 +99,20 @@
 
 Наш хороший папйлайн также реализует то что хороший код доезжает сам. Когда пайплайн зелёный - образ должен собраться, просканироваться, запушиться и задеплоиться. Смотрим подробнее на все эти стадии и наш живой сервис 
 
+<img width="1137" height="275" alt="image" src="https://github.com/user-attachments/assets/c138a8c0-38f8-442c-85fd-0b531785a181" />
 
 
 
+<img width="1119" height="362" alt="image" src="https://github.com/user-attachments/assets/be761fa7-b964-4f78-8e4c-cc15de88fd03" />
+
+<img width="838" height="739" alt="image" src="https://github.com/user-attachments/assets/c4735107-1171-430f-8f76-9608a88d1d9e" />
+
+И наш хороший пайплайн в итоге выгляит так:
+<img width="444" height="515" alt="image" src="https://github.com/user-attachments/assets/67160e68-87e3-48aa-a4fc-7de01c30dc5f" />
+
+<img width="372" height="747" alt="image" src="https://github.com/user-attachments/assets/119324e4-1e24-48df-ad9e-fe4af18443a4" />
+
+<img width="365" height="392" alt="image" src="https://github.com/user-attachments/assets/947a99c4-f926-49d8-bc6c-c84f11623b3c" />
 
 
 ### История успеха Васянский Девелопмент
