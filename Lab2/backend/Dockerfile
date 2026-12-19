@@ -1,6 +1,6 @@
 # ===== ХОРОШИЙ Dockerfile =====
 # Зафиксированная версия базового образа (не latest) + slim-вариант
-ARG PYTHON_IMAGE=python:3.13-slim
+ARG PYTHON_IMAGE=python:3.13-slim-trixie
 
 # Стадия 1: builder (только установка зависимостей)
 FROM ${PYTHON_IMAGE} AS builder
