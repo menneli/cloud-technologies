@@ -20,6 +20,8 @@
 
 [Отчет 2 лаба](https://github.com/menneli/cloud-technologies/blob/main/Lab2/lab2.md)
 
+[Отчет 3 лаба](https://github.com/menneli/cloud-technologies/blob/efc839fdd95cfa497c310226559c212095631a58/Lab3/lab3.md)
+
 ---
 
 <img width="736" height="446" alt="Без названия (11)" src="https://github.com/user-attachments/assets/63a9c942-d4f6-4747-ad27-71cb960e75bb" />
